@@ -74,3 +74,15 @@ void Environment::LoadGround(Shader& shader){
     UpdateMeshBuffer(meshGround, 0, meshGround.vertices, meshGround.vertexCount * 3 * sizeof(float), 0);
 */
 }
+
+void Environment::ApplySunlight(Model& model, const Shader shader){
+    
+    model.materials[0].shader = shader;
+    
+    GenTextureMipmaps(&model.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture);
+    GenTextureMipmaps(&model.materials[0].maps[MATERIAL_MAP_NORMAL].texture);
+
+    SetTextureFilter(model.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture, TEXTURE_FILTER_TRILINEAR);
+    SetTextureFilter(model.materials[0].maps[MATERIAL_MAP_NORMAL].texture, TEXTURE_FILTER_TRILINEAR);
+
+}

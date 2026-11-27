@@ -63,7 +63,8 @@ CMakeFiles/game.dir/src/route.cpp.obj: C:\Users\vadle\game\src\route.cpp \
  C:/msys64/mingw64/include/c++/15.2.0/bits/uses_allocator.h \
  C:/msys64/mingw64/include/c++/15.2.0/bits/uses_allocator_args.h \
  C:/msys64/mingw64/include/c++/15.2.0/tuple \
- C:/Users/vadle/game/hdr/chunk.h C:/Users/vadle/game/hdr/json.hpp \
+ C:/Users/vadle/game/hdr/chunk.h C:/Users/vadle/game/hdr/rockformation.h \
+ C:/Users/vadle/game/hdr/json.hpp \
  C:/msys64/mingw64/include/c++/15.2.0/algorithm \
  C:/msys64/mingw64/include/c++/15.2.0/bits/stl_algo.h \
  C:/msys64/mingw64/include/c++/15.2.0/bits/algorithmfwd.h \

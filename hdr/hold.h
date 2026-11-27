@@ -27,9 +27,10 @@ public:
     Vector3 position;
     
     Hold(Vector3 wallPos, Vector3 offset, Color color);
-    
-    Vector3 wallPosition;
+    Hold(Vector3 pos, Color color);
 
+    Vector3 wallPosition;
+    
     void draw();
     BoundingBox getBoundingBox();
 };

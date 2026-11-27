@@ -26,7 +26,7 @@ public:
     bool isGenerated = false;
 
     std::vector<Hold> holds;
-
+    
     Cube generateWall();
     Cube generateWallFromFile(std::string map_file);
 };

@@ -2,6 +2,7 @@
 #include "player.h"
 #include "raylib.h"
 #include<iostream>
+#include <algorithm>
 
 void Ui::drawCrosshair(Player& player){
     if(player.selectingLA){
@@ -61,9 +62,7 @@ void Ui::drawDebug(Player& player, Cube& wall, Chunk& ch){
     }
 
     DrawText(TextFormat("wall pos: %.2f, %.2f, %.2f", wall.position.x, wall.position.y, wall.position.z), 10, 50, 20, RED);
-                   
     DrawText(TextFormat("%.2f", player.position.y - 1.8f), GetScreenWidth()/2, 30, 22, Fade(BLACK, 0.5f));
-
     DrawText(TextFormat("Number of routes on the wall: %01i", wall.routes.size()), 10, 90, 20, RED);
                     
     if(player.selectingLA || player.selectingRA || player.selectingLL || player.selectingRL){
@@ -71,9 +70,7 @@ void Ui::drawDebug(Player& player, Cube& wall, Chunk& ch){
     }else{
         DrawText("Player is not selecting!", 10, 110, 20, RED);
     }
-
-    DrawText(TextFormat("wall dimensions: %.2f, %.2f, %.2f", wall.width, wall.length, wall.height), 10, 230, 20, RED);
-
+    DrawText(TextFormat("wall dimensions: %.2f, %.2f, %.2f", wall.width, wall.height, wall.length), 10, 230, 20, RED);
 }
 
 void Ui::drawMap(Cube& wall, Player& player){
@@ -115,8 +112,11 @@ void Ui::drawMap(Cube& wall, Player& player){
                     nextPos = {xNew, yNew};
                     
                     if(CheckCollisionPointLine(GetMousePosition(), lastPos, nextPos, 5)){
-                        wall.routes[i].isHovered = true;
-                        player.isHovering = true;
+                            wall.routes[i].isHovered = true;
+                            player.isHovering = true;
+                            Route temp = wall.routes[i];
+                            wall.routes[i] = wall.routes[wall.routes.size()-1];
+                            wall.routes[wall.routes.size()-1] = temp;
                         break;
                     }else{
                         wall.routes[i].isHovered = false;
@@ -146,7 +146,7 @@ void Ui::drawMap(Cube& wall, Player& player){
                         DrawRectangleRec(box, BLACK);
                         
                         DrawTextEx(font, TextFormat("5.%01i", int(wall.routes[i].grade * 10)), (Vector2){GetMousePosition().x + 35, GetMousePosition().y}, 50.0f, 1.0f, WHITE);
-                        std::cout << int(wall.routes[i].grade * 10) << '\n';
+                        //std::cout << int(wall.routes[i].grade * 10) << '\n';
                     }else{
                         DrawLineEx(lastPos, nextPos, 2.5, BLACK);
                     } 

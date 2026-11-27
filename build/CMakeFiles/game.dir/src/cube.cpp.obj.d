@@ -117,7 +117,8 @@ CMakeFiles/game.dir/src/cube.cpp.obj: C:\Users\vadle\game\src\cube.cpp \
  C:/msys64/mingw64/include/c++/15.2.0/backward/auto_ptr.h \
  C:/msys64/mingw64/include/c++/15.2.0/pstl/glue_memory_defs.h \
  C:/msys64/mingw64/include/c++/15.2.0/pstl/execution_defs.h \
- C:/Users/vadle/game/hdr/chunk.h C:/Users/vadle/game/hdr/json.hpp \
+ C:/Users/vadle/game/hdr/chunk.h C:/Users/vadle/game/hdr/rockformation.h \
+ C:/Users/vadle/game/hdr/json.hpp \
  C:/msys64/mingw64/include/c++/15.2.0/algorithm \
  C:/msys64/mingw64/include/c++/15.2.0/bits/stl_algo.h \
  C:/msys64/mingw64/include/c++/15.2.0/bits/algorithmfwd.h \
@@ -272,4 +273,6 @@ CMakeFiles/game.dir/src/cube.cpp.obj: C:\Users\vadle\game\src\cube.cpp \
  C:/msys64/mingw64/include/c++/15.2.0/bits/random.tcc \
  C:/msys64/mingw64/include/raymath.h \
  C:/msys64/mingw64/include/c++/15.2.0/math.h \
- C:/Users/vadle/game/hdr/json.hpp
+ C:/Users/vadle/game/hdr/json.hpp \
+ C:/Users/vadle/game/hdr/modelmanipulation.h \
+ C:/Users/vadle/game/hdr/obb.h

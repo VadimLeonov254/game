@@ -15,6 +15,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "C:/Users/vadle/game/src/hold.cpp" "CMakeFiles/game.dir/src/hold.cpp.obj" "gcc" "CMakeFiles/game.dir/src/hold.cpp.obj.d"
   "C:/Users/vadle/game/src/main.cpp" "CMakeFiles/game.dir/src/main.cpp.obj" "gcc" "CMakeFiles/game.dir/src/main.cpp.obj.d"
   "C:/Users/vadle/game/src/player.cpp" "CMakeFiles/game.dir/src/player.cpp.obj" "gcc" "CMakeFiles/game.dir/src/player.cpp.obj.d"
+  "C:/Users/vadle/game/src/rockformation.cpp" "CMakeFiles/game.dir/src/rockformation.cpp.obj" "gcc" "CMakeFiles/game.dir/src/rockformation.cpp.obj.d"
   "C:/Users/vadle/game/src/route.cpp" "CMakeFiles/game.dir/src/route.cpp.obj" "gcc" "CMakeFiles/game.dir/src/route.cpp.obj.d"
   "C:/Users/vadle/game/src/ui.cpp" "CMakeFiles/game.dir/src/ui.cpp.obj" "gcc" "CMakeFiles/game.dir/src/ui.cpp.obj.d"
   )

@@ -13,6 +13,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/game.dir/src/main.cpp.obj.d"
   "CMakeFiles/game.dir/src/player.cpp.obj"
   "CMakeFiles/game.dir/src/player.cpp.obj.d"
+  "CMakeFiles/game.dir/src/rockformation.cpp.obj"
+  "CMakeFiles/game.dir/src/rockformation.cpp.obj.d"
   "CMakeFiles/game.dir/src/route.cpp.obj"
   "CMakeFiles/game.dir/src/route.cpp.obj.d"
   "CMakeFiles/game.dir/src/ui.cpp.obj"

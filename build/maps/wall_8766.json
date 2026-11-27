@@ -1,0 +1,37 @@
+{
+    "AdditionalHolds": [],
+    "player": {
+        "onHoldLA": 0,
+        "onHoldLL": 0,
+        "onHoldRA": 0,
+        "onHoldRL": 0,
+        "x": 0.0,
+        "xLA": 0.0,
+        "xLL": 0.0,
+        "xRA": 0.0,
+        "xRL": 0.0,
+        "y": 1.7999999523162842,
+        "yLA": 0.0,
+        "yLL": 0.0,
+        "yRA": 0.0,
+        "yRL": 0.0,
+        "z": 4.0,
+        "zLA": 0.0,
+        "zLL": 0.0,
+        "zRA": 0.0,
+        "zRL": 0.0
+    },
+    "rapp": {
+        "rappX": null,
+        "rappY": 0.0,
+        "rappZ": 0.0
+    },
+    "wall": {
+        "height": 70.0,
+        "length": 81.1438980102539,
+        "wallX": 11.740601539611816,
+        "wallY": 35.0,
+        "wallZ": 1.5505199432373047,
+        "width": 9.529041290283203
+    }
+}

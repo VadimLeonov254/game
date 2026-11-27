@@ -9,6 +9,7 @@
 #include "filesystem"
 #include<fstream>
 #include "rlgl.h"
+#include "rockformation.h"
 
 #if defined(PLATFORM_DESKTOP)
     #define GLSL_VERSION            330
@@ -65,7 +66,7 @@ Cube Climbing::generateWallFromFile(std::string map_file){
         std::cerr << "parse error" << e.what() << '\n';
     }
     
-    std::cout << "yess" << '\n';
+    //std::cout << "yess" << '\n';
 
     return wall;
 
@@ -77,10 +78,10 @@ Cube Climbing::generateWall(){
     std::mt19937 gen(rd());
     std::uniform_real_distribution<float> dist(10.0f, 20.0f);
     
-    std::uniform_real_distribution<float> dim(25.0f, 100.0f);
+    std::uniform_real_distribution<> dim(25, 100);
 
-    float h = std::fabs(dim(gen));
-    float l = std::fabs(dim(gen));
+    int h = std::fabs(dim(gen));
+    int l = std::fabs(dim(gen));
      
     std::uniform_int_distribution<> r(1, l/4);
     std::uniform_real_distribution<float> distw(5.5f, 12.0f);
@@ -92,11 +93,17 @@ Cube Climbing::generateWall(){
     Shader wallShader = LoadShader(TextFormat("res/shaders/granite.vs", GLSL_VERSION),
                                    TextFormat("res/shaders/granite.fs", GLSL_VERSION));
 
-    wall.position = (Vector3){dist(gen), h/2, dist(gen)/10};
     wall.width = 1.0f + distw(gen);
+    wall.length = dim(gen);
     wall.height = h;
-    wall.length = l;
     wall.color = GRAY;
+    
+    //wall.length = 100;
+    //wall.height = 200;
+    
+    std::cout << wall.height << " " << wall.length << '\n';
+
+    wall.position = (Vector3){dist(gen), wall.height/2.0f, 0.0f};
     
     Vector3 dimW = {l, h, wall.width};
 
@@ -104,38 +111,40 @@ Cube Climbing::generateWall(){
     
     SetShaderValue(wallShader, wallDim, &dimW, SHADER_UNIFORM_VEC3);
 
-    Mesh wallMesh = GenMeshCube(wall.width, h, l);
-   
+    //Mesh wallMesh = GenMeshCube(wall.width, h, l);
+    
+    if(wall.height >= wall.length){
+        wall.heightV = 200;
+        wall.lengthV = 200 * l / h;
+    }else{
+        wall.lengthV = 200;
+        wall.heightV = 200 * l / h;
+    }
+
+    Mesh wallMesh = GenMeshPlane(wall.length, wall.height, wall.lengthV, wall.heightV);
+
     //Mesh wallMesh = GenMeshCube(wall.width, wall.width, wall.width);
 
+
     Model modelTemp = LoadModelFromMesh(wallMesh);
-    
+
     modelTemp.materials[0].shader = wallShader;    
 
-    /*
-    Image noise = GenImagePerlinNoise(4056, 4056, 101, 101, 100.0f);
-
-    Texture2D tex = LoadTextureFromImage(GenImagePerlinNoise(256, 256, 10, 10, 100.0f));
-    
-    Texture2D tex = LoadTextureFromImage(noise);
-
-    modelTemp.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = tex;
-    */
-
     wall.wallModel = modelTemp;
-
-    wall.rappPosition = (Vector3){wall.position.x + wall.width/2.0f, wall.height, wall.position.z};
     
+    std::cout << "YOOOOO WHATS GOOOD " << wall.wallModel.meshCount << '\n';
 
+    //wall.rappPosition = (Vector3){wall.position.x + wall.width/2.0f, wall.height, wall.position.z};
+    
+/*
     for(int i = 0; i < num; i++){
         wall.generateRoute();
     }
-    
+*/  
     isGenerated = true;
 
     //std::cout << "wall position: " << wall.position.x << '\n' << wall.position.y << '\n' << wall.position.z << '\n';
     return wall;
-    
 
 }
 
@@ -150,17 +159,16 @@ void Climbing::update(Player& player, std::vector<Chunk>& chunks){
        
         int lastChunk = player.currChunk;
         
-        //std::cout << chunks.size() << '\n';
+        std::cout << "chunks: " << chunks.size() << '\n';
 
         player.currChunk = static_cast<int>(player.position.y / 10.0f);
 
-        if(player.currChunk < 0)
-            player.currChunk = 0;
+        if(player.currChunk < 0) player.currChunk = 0;
 
-        if(player.currChunk >= chunks.size())
-            player.currChunk = chunks.size() - 1;
+        if(player.currChunk >= chunks.size()) player.currChunk = chunks.size() - 1;
 
         if(player.position.y < 15.0f){
+            std::cout << "you good bro" << '\n';
             chunks[0].isActive = true;
         }else{
             chunks[0].isActive = false;
@@ -180,6 +188,7 @@ void Climbing::update(Player& player, std::vector<Chunk>& chunks){
             holds.insert(holds.end(), chunks[player.currChunk].holds_chunk.begin(), chunks[player.currChunk].holds_chunk.end());
             player.check = 1;    
         }
+       
 
         for(int i = 0; i < holds.size(); i++){
             float distP = Vector3Distance(player.position, holds[i].position);
@@ -285,8 +294,6 @@ void Climbing::update(Player& player, std::vector<Chunk>& chunks){
 }
 
 void Climbing::drawLimbs(Player& player){
-    
-
     if(player.onHoldRL){
         DrawCylinderEx((Vector3){player.position.x, player.position.y - 0.9f, player.position.z + 0.1f}, player.grabPointRL, 0.03f, 0.04f, 8, Fade(BLACK, 0.5f));
         DrawCube(player.grabPointRL, 0.1f, 0.1f, 0.1f, BLACK);

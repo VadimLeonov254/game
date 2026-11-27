@@ -184,7 +184,7 @@ int main(void){
     
     std::string currMap;
 
-    Vector3 lightPosition = { 10.0f, 10.0f, -10.0f };
+    Vector3 lightPosition = { -10.0f, 100.0f, 10.0f };
     int lightPosLoc = GetShaderLocation(shader, "lightPos");    
 
     float specularExponent = 1.0f;
@@ -243,7 +243,7 @@ int main(void){
                             CurrentMenu = Menu::MAIN;
                         }
 
-                        std::cout << map_files.size() << '\n';
+                        //std::cout << map_files.size() << '\n';
                         if(NewGameButton.isClicked()){
                             player.createMap = true;
                             currMap = generateMap(player, wall, climbing);
@@ -296,6 +296,7 @@ int main(void){
                     }
                     DisableCursor();
                     player.applyCollision(dt, wall);
+                    //player.applyCollisionFormation(dt, wall);
                 }else{
                     ShowCursor();
                 } 
@@ -361,7 +362,7 @@ int main(void){
                                         }
 
                                         if(mapCloseButtons[i].isClicked()){
-                                            std::cout << map_files[i].path().filename().string().c_str() << '\n';
+                                            //std::cout << map_files[i].path().filename().string().c_str() << '\n';
                                             fs::remove("maps/"+map_files[i].path().filename().string());
                                             map_files.erase(map_files.begin() + i);
                                         }
@@ -391,6 +392,8 @@ int main(void){
                     SetShaderValue(shader, specularExponentLoc, &specularExponent, SHADER_UNIFORM_FLOAT);
 
                     SetShaderValue(shader, useNormalMapLoc, &useNormalMap, SHADER_UNIFORM_INT);
+                    
+                    env.ApplySunlight(wall.wallModel, shader);
 
                     BeginMode3D(player.camera);
             
@@ -399,16 +402,26 @@ int main(void){
                     DrawModel(env.skybox, (Vector3){0.0f, 0.0f, 0.0f}, 1.0f, WHITE);
                     rlEnableBackfaceCulling();
                     rlEnableDepthMask();
-        
+                    
+                    DrawModelWires(wall.wallModel, wall.position, 1.0f, DARKGREEN);
+
+                    DrawSphereWires(lightPosition, 0.2f, 8, 8, ORANGE);
+                    DrawBoundingBox(wall.heightBB, RED); 
+                    DrawBoundingBox(wall.getBoundingBox(), GREEN);
                     BeginShaderMode(shader);
+                        wall.draw();
                         DrawModel(env.ground, mapPosition, 1.0f, (Color) {0, 128, 0, 255});
                     EndShaderMode();
-                   
                     
-                    wall.draw();
-                    
+                    DrawCube((Vector3){wall.position.x, 0.5f, wall.position.z}, 1.0f, 1.0f, 1.0f, RED);
+
+                    //Model slabModel = LoadModelFromMesh(GenMeshCube(20.0f, 10.0f, 20.0f));
+           
+                    //DrawModelEx(slabModel, wall.position, (Vector3){ 0.5f, 1.0f, 0.0f }, 35.0f, (Vector3){ 1.0f, 1.0f, 1.0f }, PINK);
 
                     //std::cout << "routes: " << wall.routes.size() << '\n';
+                    
+                    /*
                     for(int i = 0; i < wall.routes.size(); i++){
                         //std::cout << "hold position to check 2: " << wall.routes[0].holds_route[0].position.x << '\n'; 
                         for(int k = 0; k < wall.routes[i].holds_route.size(); k++){
@@ -420,6 +433,7 @@ int main(void){
                     for(int i = 0; i < wall.additionalHolds.size(); i++){
                         wall.additionalHolds[i].draw();
                     }
+                    */
 
                     DrawCube(wall.rappPosition, 1.0f, 1.0f, 1.0f, PINK); 
                     climbing.drawLimbs(player);
@@ -474,13 +488,14 @@ std::string generateMap(Player& player, Cube& wall, Climbing& climbing){
     if(player.createMap == true){
         //std::cout << "just spawned" << '\n';
         wall = climbing.generateWall();
+        wall.addTexture();
         std::cout << "generated" << '\n';
 
         isSet = wall.setChunks();
         //std::cout << "well" << '\n';
         player.isTopped = false;
                     
-        //std::cout << wall.chunks.size() << '\n';
+        std::cout << wall.chunks.size() << '\n';
                     
         //std::cout << wall.routes.size() << '\n';
         jsonObj["wall"] = {
@@ -526,23 +541,24 @@ std::string generateMap(Player& player, Cube& wall, Climbing& climbing){
 
         };
 
-        jsonObj["routes"] = json::array();
-
         for (const auto& route : wall.routes) {
             json routeJson;
-            routeJson["holds"] = json::array();
+
+            routeJson["route"]["holds"] = json::array();
 
             for (const auto& hold : route.holds_route) {
-                routeJson["holds"].push_back({
+                routeJson["route"]["holds"].push_back({
                     {"holdX", hold.position.x},
                     {"holdY", hold.position.y},
                     {"holdZ", hold.position.z}
                 });
             }
 
+            routeJson["route"]["grade"] = route.grade;
+
             jsonObj["routes"].push_back(routeJson);
         }
-        
+
         jsonObj["AdditionalHolds"] = json::array();
 
         for(const auto& hold : wall.additionalHolds){

@@ -6,6 +6,9 @@
 #include "json.hpp"
 #include "filesystem"
 #include<fstream>
+#include <algorithm>
+#include <initializer_list>
+
 
 using json = nlohmann::json;
 
@@ -145,32 +148,96 @@ void Player::savePlayerToFile(std::string map_file){
     }
 }
 
+void Player::applyCollisionFormation(float dt, Cube& wall){
+    
+    for(int i = 0; i < wall.rockFormations.size(); i++){
+       
+        Rockformation rock = wall.rockFormations[i];
+
+        Vector3 correctedPos = prevPos;
+        Vector3 testX = {nextPos.x, prevPos.y, prevPos.z};
+        if(!CheckCollisionBoxes(MakeBox(testX, 0.5f), rock.getBoundingBox())){
+            correctedPos.x = nextPos.x;
+        }
+
+        Vector3 testZ = {correctedPos.x, prevPos.y, nextPos.z };
+        if (!CheckCollisionBoxes(MakeBox(testZ, 0.5f), rock.getBoundingBox())){
+            correctedPos.z = nextPos.z;
+        }
+
+        Vector3 testY = {correctedPos.x, nextPos.y, correctedPos.z};
+        if (!CheckCollisionBoxes(MakeBox(testY, 0.5f), rock.getBoundingBox())){
+            correctedPos.y = nextPos.y;
+        }
+        position = correctedPos;
+
+    }
+
+}
+
 void Player::applyCollision(float dt, Cube& wall){
     Vector3 correctedPos = prevPos;
+
+    bool onHold = onHoldRA || onHoldLA || onHoldRL || onHoldLL;
+    
+    std::vector<float> xs;
+
+    int notw = onHoldRA + onHoldLA + onHoldRL + onHoldLL;
+     
+    if(onHold){ 
+        if(onHoldRA){
+            xs.push_back(grabPointRA.x);
+        } 
+    
+        if(onHoldLA){
+            xs.push_back(grabPointLA.x);
+        }
+
+        if(onHoldRL){
+            xs.push_back(grabPointRL.x);
+        }
+
+        if(onHoldLL){
+            xs.push_back(grabPointLL.x);
+        }
+    
+        checkSum = 0;
+
+        for(int i = 0; i < xs.size(); i++){
+            checkSum += xs[i];
+        }
+    
+        overHung = !std::all_of(xs.begin(), xs.end(), [&](float val){return val < checkSum/notw + 0.1f && val > checkSum/notw - 0.1f;});
+        std::cout << "LA: " << grabPointLA.x << " RA: " << grabPointRA.x << '\n';
+        std::cout << "LL: " << grabPointLL.x << " RL: " << grabPointRL.x << '\n';
+        std::cout << '\n'; 
+    }
+
+    float dist = Vector3Distance(wall.position, position);
+
+    //if(dist*dist - std::pow(wall.position.y, 2))
+    
     Vector3 testX = {nextPos.x, prevPos.y, prevPos.z};
-    if (!CheckCollisionBoxes(MakeBox(testX, 0.5f), wall.getBoundingBox())){
+    if (!CheckCollisionBoxes(MakeBox(testX, 0.5f), wall.getBoundingBox(testX))){
         correctedPos.x = nextPos.x;
     }
 
     Vector3 testZ = {correctedPos.x, prevPos.y, nextPos.z };
-    if (!CheckCollisionBoxes(MakeBox(testZ, 0.5f), wall.getBoundingBox())){
+    if (!CheckCollisionBoxes(MakeBox(testZ, 0.5f), wall.getBoundingBox(testZ))){
         correctedPos.z = nextPos.z;
     }
 
     Vector3 testY = {correctedPos.x, nextPos.y, correctedPos.z};
-    if (!CheckCollisionBoxes(MakeBox(testY, 0.5f), wall.getBoundingBox())){
+    if(!CheckCollisionBoxes(MakeBox(testY, 0.5f), wall.getBoundingBox(testY))){
         correctedPos.y = nextPos.y;
     }
+    
     position = correctedPos;
-
-
-    bool onHold = onHoldRA || onHoldLA || onHoldRL || onHoldLL;
 
     if(IsKeyPressed(KEY_SPACE) && isGrounded == true && !onHold){
         velocity.y = 5.0f;
         isGrounded = false;
     }
-    
 
     bool checkpo =
     position.x > wall.position.x - wall.width/2 - 0.49f &&
@@ -180,37 +247,12 @@ void Player::applyCollision(float dt, Cube& wall){
     
     bool isClimbing = onHold && !isGrounded && !isRappelling;
 
-/*
-    if(position.y >= wall.height + wall.position.y && checkpo == true && onHold == false && isGrounded == false){
-        isTopped = true;
-    }
-        if(IsKeyPressed(KEY_SPACE)){
-            velocity.y = 5.0f;
-            isGrounded = false;
-        }else{
-            if(isRappelling == false){
-                velocity.y -= 9.8f * dt;
-                position.y += velocity.y * dt;
-
-                if(position.y <= 1.8f + wall.height){
-                    position.y = 1.8f + wall.height;
-                    velocity.y = 0;
-                    isGrounded = true;
-                }
-            }
-        }
-    }else{
-        isGrounded = false;
-        isTopped = false;
-    }
-*/
-
     if(position.y >= wall.height/2.0f + wall.position.y && checkpo == true){
         isTopped = true;
-        std::cout << "look" << '\n';
+        //std::cout << "look" << '\n';
     }
 
-    std::cout << isTopped + 10 << '\n'; 
+    //std::cout << isTopped + 10 << '\n'; 
  
     if(isClimbing == false){
         velocity.y -= 9.8f * dt;
@@ -248,9 +290,6 @@ void Player::applyMovement(float dt){
       
     nextPos = prevPos;
         
-    Vector3 shoulders = {nextPos.x, nextPos.y - 0.3f, nextPos.z};
-    Vector3 hips = {nextPos.x, nextPos.y - 0.9f, nextPos.z};
-        
     if(onHoldRA == false && onHoldLA == false && onHoldRL == false && onHoldLL == false && isGrounded == true){
         if(IsKeyDown(KEY_W)) moveDir = Vector3Add(moveDir, forwardFlat);
         if(IsKeyDown(KEY_S)) moveDir = Vector3Subtract(moveDir, forwardFlat);
@@ -264,8 +303,12 @@ void Player::applyMovement(float dt){
     }
         
     if(onHoldLA || onHoldRA || onHoldLL || onHoldRL){
-            
-        if(IsKeyDown(KEY_W)) moveDir = Vector3Add(moveDir, {-0.1,1,0});
+        
+        if(overHung){
+            if(IsKeyDown(KEY_W)) moveDir = Vector3Add(moveDir, {0.5,1,0});
+        }else{    
+            if(IsKeyDown(KEY_W)) moveDir = Vector3Add(moveDir, {0,1,0});
+        }
         if(IsKeyDown(KEY_S)) moveDir = Vector3Subtract(moveDir, {0,1,0});
         if(IsKeyDown(KEY_D)) moveDir = Vector3Add(moveDir, {0,0,1});
         if(IsKeyDown(KEY_A)) moveDir = Vector3Subtract(moveDir, {0,0,1});

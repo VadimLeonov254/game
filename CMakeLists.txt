@@ -17,6 +17,7 @@ add_executable(game
     src/environment.cpp
     src/ui.cpp
     src/button.cpp
+    src/rockformation.cpp
 )
 
 

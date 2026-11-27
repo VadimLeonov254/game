@@ -13,7 +13,8 @@ public:
     
     void LoadSkybox(const std::string& path);
     
-    
+    void ApplySunlight(Model& model, const Shader shader);
+
     Model ground;
     
     void LoadGround(Shader& shader);

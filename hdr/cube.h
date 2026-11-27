@@ -6,6 +6,7 @@
 #include "route.h"
 #include<vector>
 #include "chunk.h"
+#include "rockformation.h"
 #include "json.hpp"
 #include "filesystem"
 #include<fstream>
@@ -13,20 +14,23 @@
 class Hold;
 class Route;
 
+class Rockformation;
+
 class Cube{
 public:
-    Vector3 position;
     
-    Vector3 rappPosition;
+    Vector3 position, rappPosition, playerPosition;
 
     Model wallModel;
+    
+    std::vector<Rockformation> rockFormations;
 
     float width, height, length;
     Color color;
 
     std::vector<Route> routes;
     
-    std::vector<Hold> additionalHolds;
+    std::vector<Hold> holds, allHolds, additionalHolds;
 
     int hovered = 0;
 
@@ -35,13 +39,21 @@ public:
     void generateRoute();
     
     void generateRoutesFromFile(std::string map_file);
+    
+    int heightV, lengthV;
 
     void draw();
+    void addTexture();
     BoundingBox getBoundingBox();
+    BoundingBox getBoundingBox(Vector3 currPosition);
 
     bool setChunks();
+    void generateHolds();
+    void StandMeshUp(Mesh& mesh);
     
-
+    BoundingBox heightBB;
+         
+    int nVec = 0;
 };
 
 #endif

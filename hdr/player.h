@@ -9,7 +9,9 @@ class Cube;
 
 class Player{
 public:
-    
+   
+    float checkSum = 0;
+
     int currChunk;
     
     int savedMaps = 0;
@@ -22,6 +24,8 @@ public:
     bool isHovering = false;
 
     float currHeight = position.y - 1.8f;
+    
+    bool overHung = false;
 
     bool onHoldLA = false;
     bool onHoldRA = false;
@@ -71,8 +75,8 @@ public:
     void applyMovement(float dt);
     void applyMovementRappelling(float dt);
     void applyCollision(float dt, Cube& wall);
+    void applyCollisionFormation(float dt, Cube& wall);
     BoundingBox MakeBox(Vector3 pos, float halfSize);
-
     
     void takeToTheTop(Cube& wall);
     void rappDown(Cube& wall);      

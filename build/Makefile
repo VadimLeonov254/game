@@ -296,6 +296,30 @@ src/player.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\game.dir\build.make CMakeFiles/game.dir/src/player.cpp.s
 .PHONY : src/player.cpp.s
 
+src/rockformation.obj: src/rockformation.cpp.obj
+.PHONY : src/rockformation.obj
+
+# target to build an object file
+src/rockformation.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\game.dir\build.make CMakeFiles/game.dir/src/rockformation.cpp.obj
+.PHONY : src/rockformation.cpp.obj
+
+src/rockformation.i: src/rockformation.cpp.i
+.PHONY : src/rockformation.i
+
+# target to preprocess a source file
+src/rockformation.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\game.dir\build.make CMakeFiles/game.dir/src/rockformation.cpp.i
+.PHONY : src/rockformation.cpp.i
+
+src/rockformation.s: src/rockformation.cpp.s
+.PHONY : src/rockformation.s
+
+# target to generate assembly for a file
+src/rockformation.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\game.dir\build.make CMakeFiles/game.dir/src/rockformation.cpp.s
+.PHONY : src/rockformation.cpp.s
+
 src/route.obj: src/route.cpp.obj
 .PHONY : src/route.obj
 
@@ -374,6 +398,9 @@ help:
 	@echo ... src/player.obj
 	@echo ... src/player.i
 	@echo ... src/player.s
+	@echo ... src/rockformation.obj
+	@echo ... src/rockformation.i
+	@echo ... src/rockformation.s
 	@echo ... src/route.obj
 	@echo ... src/route.i
 	@echo ... src/route.s

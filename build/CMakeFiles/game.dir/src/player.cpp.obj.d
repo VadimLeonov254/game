@@ -187,7 +187,8 @@ CMakeFiles/game.dir/src/player.cpp.obj: \
  C:/msys64/mingw64/include/c++/15.2.0/backward/auto_ptr.h \
  C:/msys64/mingw64/include/c++/15.2.0/pstl/glue_memory_defs.h \
  C:/msys64/mingw64/include/c++/15.2.0/pstl/execution_defs.h \
- C:/Users/vadle/game/hdr/chunk.h C:/Users/vadle/game/hdr/json.hpp \
+ C:/Users/vadle/game/hdr/chunk.h C:/Users/vadle/game/hdr/rockformation.h \
+ C:/Users/vadle/game/hdr/json.hpp \
  C:/msys64/mingw64/include/c++/15.2.0/algorithm \
  C:/msys64/mingw64/include/c++/15.2.0/bits/stl_algo.h \
  C:/msys64/mingw64/include/c++/15.2.0/bits/algorithmfwd.h \
