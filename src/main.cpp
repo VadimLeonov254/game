@@ -407,6 +407,7 @@ int main(void){
 
                     DrawSphereWires(lightPosition, 0.2f, 8, 8, ORANGE);
                     DrawBoundingBox(wall.heightBB, RED); 
+                    DrawBoundingBox(GetMeshBoundingBox(wall.wallModel.meshes[0]), BLUE);
                     DrawBoundingBox(wall.getBoundingBox(), GREEN);
                     BeginShaderMode(shader);
                         wall.draw();

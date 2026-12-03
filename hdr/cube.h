@@ -27,7 +27,7 @@ public:
 
     float width, height, length;
     Color color;
-
+    Vector3 dim = {width, height, length};
     std::vector<Route> routes;
     
     std::vector<Hold> holds, allHolds, additionalHolds;

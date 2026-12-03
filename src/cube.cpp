@@ -42,8 +42,8 @@ BoundingBox Cube::getBoundingBox(Vector3 currPosition){
                 }
                 
                 bool checkY = face.vertices[i*3+1] <= playerPosition.y + 0.9f && face.vertices[i*3+1] > playerPosition.y - 1.8f;
-                bool checkX = face.vertices[i*3] <= playerPosition.x + 0.7f && face.vertices[i*3] >= playerPosition.x - 0.7f;
-                bool checkZ = face.vertices[i*3+2] <= playerPosition.z + 0.7f && face.vertices[i*3+2] >= playerPosition.z - 0.7f;
+                bool checkX = face.vertices[i*3] <= playerPosition.x + 1.7f && face.vertices[i*3] >= playerPosition.x - 1.7f;
+                bool checkZ = face.vertices[i*3+2] <= playerPosition.z + 1.7f && face.vertices[i*3+2] >= playerPosition.z - 1.7f;
                 
                 if(checkY && checkX && checkZ){         
                     nVec++;
@@ -74,11 +74,13 @@ BoundingBox Cube::getBoundingBox(Vector3 currPosition){
             }
             */    
         //}
-        //heightBB = GetMeshBoundingBox(collisionMesh);
+        heightBB = GetMeshBoundingBox(collisionMesh);
+        /*
         heightBB = {
             {position.x - width/2 + playerPosition.x - 0.7f, position.y - height/2 + playerPosition.y - 0.9f, position.z - length/2 + playerPosition.z - 0.7f},
             {position.x - width/2 + playerPosition.x + 0.7f, position.y - height/2 + playerPosition.y + 0.9f, position.z - length/2 + playerPosition.z + 0.7f}
         };
+        */
         return heightBB;
     }else{
         return heightBB;
@@ -204,6 +206,8 @@ void Cube::addTexture(){
         face.vertices[i*3] = newX;
     }
     */
+    
+    //MeshNormalizePosition(face, position, dim);
 
     MeshUpdateNormals(face);
     
@@ -400,5 +404,12 @@ BoundingBox Cube::getBoundingBox(){
     };
 }
 
-
+/*
+BoundingBox Cube::getBoundingBox(int a){
+    return { 
+        { position.x - length/2, position.y - height/2, position.z - width/2 },
+        { position.x + length/2, position.y + height/2, position.z + width/2 }
+    };
+}
+*/
 

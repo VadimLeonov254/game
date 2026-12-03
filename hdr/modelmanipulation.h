@@ -88,4 +88,28 @@ void MeshUpdateNormals(Mesh& face){
 
 }
 
+void MeshNormalizePosition(Mesh& face, Vector3 position, Vector3 dim){
+
+
+    for(int i = 0; i < face.vertexCount; i++){
+        float v = face.vertices[i*3+2];
+        float z1 = std::abs(v) - dim.z/2.0f;
+        if(v >= dim.z/2.0f){
+            face.vertices[i*3+2] = position.z + z1;
+        }else{
+            face.vertices[i*3+2] = position.z-z1;
+        }
+    }
+    
+    UpdateMeshBuffer(face, 0, face.vertices, face.vertexCount * 3 * sizeof(float), 0);
+    MeshUpdateNormals(face);
+
+}
+
+BoundingBox GetBoundingBoxEx(float widthV, Vector3 position, Mesh& face){
+    
+    
+
+}
+
 #endif
