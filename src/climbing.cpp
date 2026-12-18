@@ -103,8 +103,10 @@ Cube Climbing::generateWall(){
     
     std::cout << wall.height << " " << wall.length << '\n';
 
-    wall.position = (Vector3){dist(gen), wall.height/2.0f, 0.0f};
-    
+    //wall.position = (Vector3){dist(gen), wall.height/2.0f, 0.0f};
+   
+    wall.position = (Vector3){0.0f, wall.height/2.0f, 0.0f};
+
     Vector3 dimW = {l, h, wall.width};
 
     int wallDim = GetShaderLocation(wallShader, "wallDim");

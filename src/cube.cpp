@@ -19,7 +19,7 @@
 using json = nlohmann::json;
 namespace fs = std::filesystem;
 
-BoundingBox Cube::getBoundingBox(Vector3 currPosition){
+BoundingBox Cube::getBoundingBoxComp(Vector3 currPosition){
     /*
     std::cout << "wall pos x: " << position.x << '\n';
     return{ 
@@ -36,20 +36,22 @@ BoundingBox Cube::getBoundingBox(Vector3 currPosition){
         
         //if(nVec == 0){
             for(int i = 0; i < face.vertexCount; i++){
-                Vector3 vertPos {face.vertices[i*3], face.vertices[i*3+1], face.vertices[i*3+2]}; 
-                if(Vector3Distance(vertPos, playerPosition) > 5.0f){
+
+                Vector3 v = {face.vertices[i*3] + position.x, face.vertices[i*3+1] + position.y, face.vertices[i*3+2] + position.z};
+                if(Vector3Distance(v, playerPosition) > 5.0f){
                     continue;
                 }
                 
-                bool checkY = face.vertices[i*3+1] <= playerPosition.y + 0.9f && face.vertices[i*3+1] > playerPosition.y - 1.8f;
-                bool checkX = face.vertices[i*3] <= playerPosition.x + 1.7f && face.vertices[i*3] >= playerPosition.x - 1.7f;
-                bool checkZ = face.vertices[i*3+2] <= playerPosition.z + 1.7f && face.vertices[i*3+2] >= playerPosition.z - 1.7f;
+
+                bool checkX = (v.x <= playerPosition.x + 1.7f && v.x >= playerPosition.x - 1.7f);
+                bool checkY = (v.y <= playerPosition.y + 0.9f && v.y >= playerPosition.y - 0.9f);
+                bool checkZ = (v.z <= playerPosition.z + 0.6f && v.z >= playerPosition.z - 0.6f);
                 
                 if(checkY && checkX && checkZ){         
                     nVec++;
-                    coords.push_back(face.vertices[i*3]);
-                    coords.push_back(face.vertices[i*3 + 1]);
-                    coords.push_back(face.vertices[i*3 + 2]);
+                    coords.push_back(v.x);
+                    coords.push_back(v.y);
+                    coords.push_back(v.z);
 
                     std::cout << "Added smth" << '\n';        
                 }
@@ -63,24 +65,20 @@ BoundingBox Cube::getBoundingBox(Vector3 currPosition){
                 collisionMesh.vertices[i*3+2] = coords[i*3+2];
             }
 
-            /*
-            for(int i = 0; i < face.vertexCount; i++){
-                bool checkY = face.vertices[i*3+1] <= playerPosition.y && face.vertices[i*3+1] > playerPosition.y - 0.8f;
-                if(checkY){
-                    collisionMesh.vertices[i*3] = face.vertices[i*3];
-                    collisionMesh.vertices[i*3+1] = face.vertices[i*3+1];
-                    collisionMesh.vertices[i*3+2] = face.vertices[i*3+2];
-                }
-            }
-            */    
-        //}
-        heightBB = GetMeshBoundingBox(collisionMesh);
-        /*
-        heightBB = {
-            {position.x - width/2 + playerPosition.x - 0.7f, position.y - height/2 + playerPosition.y - 0.9f, position.z - length/2 + playerPosition.z - 0.7f},
-            {position.x - width/2 + playerPosition.x + 0.7f, position.y - height/2 + playerPosition.y + 0.9f, position.z - length/2 + playerPosition.z + 0.7f}
-        };
-        */
+        //heightBB = GetMeshBoundingBox(collisionMesh);
+        //heightBB = GetMeshBoundingBoxEx(collisionMesh, position);
+
+        //std::cout << "bounding box mid: " << (heightBB.max.x - heightBB.min.x)/2.0f << '\n';
+        std::cout << "wall pos: " << position.x << position.y << position.z << '\n';
+
+        //heightBB.min.x -= position.x;
+        //heightBB.max.x -= position.x;
+
+        
+        //heightBB.min.y -= position.y;
+        //heightBB.max.y -= position.y;
+
+        heightBB = GetMeshBoundingBoxEx(collisionMesh, position);
         return heightBB;
     }else{
         return heightBB;
@@ -213,7 +211,7 @@ void Cube::addTexture(){
     
     generateHolds();
     
-    getBoundingBox(position);
+    //getBoundingBox(position);
 
     UpdateMeshBuffer(face, 0, face.vertices, face.vertexCount * 3 * sizeof(float), 0);
     UpdateMeshBuffer(face, 2, face.normals, face.vertexCount * 3 * sizeof(float), 0);
@@ -402,6 +400,10 @@ BoundingBox Cube::getBoundingBox(){
         { position.x - length/2, position.y - height/2, position.z - width/2 },
         { position.x + length/2, position.y + height/2, position.z + width/2 }
     };
+    
+    //Mesh face = wallModel.meshes[0];
+    //return GetMeshBoundingBoxEx(position, face, position);
+
 }
 
 /*

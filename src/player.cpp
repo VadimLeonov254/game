@@ -8,6 +8,7 @@
 #include<fstream>
 #include <algorithm>
 #include <initializer_list>
+#include "modelmanipulation.h"
 
 
 using json = nlohmann::json;
@@ -185,21 +186,10 @@ void Player::applyCollision(float dt, Cube& wall){
     int notw = onHoldRA + onHoldLA + onHoldRL + onHoldLL;
      
     if(onHold){ 
-        if(onHoldRA){
-            xs.push_back(grabPointRA.x);
-        } 
-    
-        if(onHoldLA){
-            xs.push_back(grabPointLA.x);
-        }
-
-        if(onHoldRL){
-            xs.push_back(grabPointRL.x);
-        }
-
-        if(onHoldLL){
-            xs.push_back(grabPointLL.x);
-        }
+        if(onHoldRA){xs.push_back(grabPointRA.x);} 
+        if(onHoldLA){xs.push_back(grabPointLA.x);}
+        if(onHoldRL){xs.push_back(grabPointRL.x);}
+        if(onHoldLL){xs.push_back(grabPointLL.x);}
     
         checkSum = 0;
 
@@ -217,18 +207,19 @@ void Player::applyCollision(float dt, Cube& wall){
 
     //if(dist*dist - std::pow(wall.position.y, 2))
     
+    //BoundingBox b = GetMeshBoundingBoxEx(wall.wallModel.meshes[0], wall.position);
     Vector3 testX = {nextPos.x, prevPos.y, prevPos.z};
-    if (!CheckCollisionBoxes(MakeBox(testX, 0.5f), wall.getBoundingBox(testX))){
+    if (!CheckCollisionBoxes(MakeBox(testX, 0.5f), wall.getBoundingBoxComp(position))){
         correctedPos.x = nextPos.x;
     }
 
     Vector3 testZ = {correctedPos.x, prevPos.y, nextPos.z };
-    if (!CheckCollisionBoxes(MakeBox(testZ, 0.5f), wall.getBoundingBox(testZ))){
+    if (!CheckCollisionBoxes(MakeBox(testZ, 0.5f), wall.getBoundingBoxComp(position))){
         correctedPos.z = nextPos.z;
     }
 
     Vector3 testY = {correctedPos.x, nextPos.y, correctedPos.z};
-    if(!CheckCollisionBoxes(MakeBox(testY, 0.5f), wall.getBoundingBox(testY))){
+    if(!CheckCollisionBoxes(MakeBox(testY, 0.5f), wall.getBoundingBoxComp(position))){
         correctedPos.y = nextPos.y;
     }
     
@@ -287,7 +278,6 @@ void Player::applyMovement(float dt){
     Vector3 right = Vector3Normalize(Vector3CrossProduct(forwardFlat, {0,1,0}));
 
     Vector3 moveDir = {0,0,0};
-      
     nextPos = prevPos;
         
     if(onHoldRA == false && onHoldLA == false && onHoldRL == false && onHoldLL == false && isGrounded == true){
@@ -326,7 +316,6 @@ void Player::applyMovement(float dt){
         nextPos = Vector3Add(prevPos, Vector3Scale(velocity, dt));
             
         Vector3 tempShoulders = {nextPos.x, nextPos.y - 0.3f, nextPos.z};
-            
         Vector3 tempHips = {nextPos.x, nextPos.y - 0.9f, nextPos.z};
 
         if(onHoldRA){
@@ -488,13 +477,8 @@ void Player::update(float dt){
     yaw -= mouseDelta.x * sensitivity;
     pitch -= mouseDelta.y * sensitivity;
 
-    if(pitch > 1.5){
-        pitch = 1.5;
-    }
-    
-    if(pitch < -1.5){
-        pitch = -1.5;
-    }
+    if(pitch > 1.5){pitch = 1.5;}
+    if(pitch < -1.5){pitch = -1.5;}
     
     forward = {cosf(pitch) * sinf(yaw), sinf(pitch), cosf(pitch) * cosf(yaw)};
     forward = Vector3Normalize(forward);
@@ -504,23 +488,14 @@ void Player::update(float dt){
 }
 
 void Player::takeToTheTop(Cube& wall){
-
     position.x = wall.position.x;
     position.y = wall.height + 1.8f;
     position.z = wall.position.z;
-    
-
 }
 
 void Player::rappDown(Cube& wall){
-    
     float dt = GetFrameTime();
     position.x = wall.position.x + wall.width + 0.5f;
     isRappelling = true;
-    
-    
-
     isGrounded = false;
-    
-
 }

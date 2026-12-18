@@ -45,7 +45,7 @@ public:
     void draw();
     void addTexture();
     BoundingBox getBoundingBox();
-    BoundingBox getBoundingBox(Vector3 currPosition);
+    BoundingBox getBoundingBoxComp(Vector3 currPosition);
 
     bool setChunks();
     void generateHolds();

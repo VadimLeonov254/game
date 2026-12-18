@@ -1,10 +1,9 @@
 #pragma once
 #ifndef MODELMANIPULATION_H
 #define MODELMANIPULATION_H
-
 #include "raylib.h"
 
-void MeshSmoothen(Mesh& face, int smoothFactor, double smoothCoeff, int widthV){
+inline void MeshSmoothen(Mesh& face, int smoothFactor, double smoothCoeff, int widthV){
     
     std::cout << "From the library: " << widthV << '\n';
 
@@ -63,7 +62,7 @@ void MeshSmoothen(Mesh& face, int smoothFactor, double smoothCoeff, int widthV){
 
 }
 
-void MeshUpdateNormals(Mesh& face){
+inline void MeshUpdateNormals(Mesh& face){
     
     float *vertices = (float *)face.vertices;
     for (int i = 0; i < face.triangleCount; i++) {
@@ -88,7 +87,7 @@ void MeshUpdateNormals(Mesh& face){
 
 }
 
-void MeshNormalizePosition(Mesh& face, Vector3 position, Vector3 dim){
+inline void MeshNormalizePosition(Mesh& face, Vector3 position, Vector3 dim){
 
 
     for(int i = 0; i < face.vertexCount; i++){
@@ -106,10 +105,24 @@ void MeshNormalizePosition(Mesh& face, Vector3 position, Vector3 dim){
 
 }
 
-BoundingBox GetBoundingBoxEx(float widthV, Vector3 position, Mesh& face){
+inline BoundingBox GetMeshBoundingBoxEx(Mesh& face, Vector3 position){
     
+    Vector3 min = {INFINITY,INFINITY,INFINITY}, max = {-INFINITY,-INFINITY,-INFINITY};
     
+    position.y = 0;
 
+    for(int i = 0; i < face.vertexCount; i++){
+        Vector3 v = {face.vertices[i*3] + position.x, face.vertices[i*3+1] + position.y, face.vertices[i*3+2] + position.z};
+
+        min.x = std::min(min.x, v.x);
+        min.y = std::min(min.y, v.y);
+        min.z = std::min(min.z, v.z);
+
+        max.x = std::max(max.x, v.x);
+        max.y = std::max(max.y, v.y);
+        max.z = std::max(max.z, v.z);
+    }
+
+    return {min, max};
 }
-
 #endif

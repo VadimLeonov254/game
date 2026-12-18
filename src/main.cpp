@@ -20,7 +20,7 @@
 #include "rlights.h"
 #include "chrono"
 #include "thread"
-
+#include "modelmanipulation.h"
 
 using json = nlohmann::json;
 
@@ -409,9 +409,10 @@ int main(void){
                     DrawBoundingBox(wall.heightBB, RED); 
                     DrawBoundingBox(GetMeshBoundingBox(wall.wallModel.meshes[0]), BLUE);
                     DrawBoundingBox(wall.getBoundingBox(), GREEN);
+                    DrawBoundingBox(GetMeshBoundingBoxEx(wall.wallModel.meshes[0], wall.position), PINK);
                     BeginShaderMode(shader);
                         wall.draw();
-                        DrawModel(env.ground, mapPosition, 1.0f, (Color) {0, 128, 0, 255});
+                        //DrawModel(env.ground, mapPosition, 1.0f, (Color) {0, 128, 0, 255});
                     EndShaderMode();
                     
                     DrawCube((Vector3){wall.position.x, 0.5f, wall.position.z}, 1.0f, 1.0f, 1.0f, RED);
@@ -443,32 +444,18 @@ int main(void){
                     
                     ui.drawDebug(player, wall, ch);
 
-                    if(isSet){
-                        DrawText("Chunks has been generated!", 10, 190, 20, RED);
-                    }
-                    
+                    if(isSet){DrawText("Chunks has been generated!", 10, 190, 20, RED);}
                     ui.drawCrosshair(player);
-       
                     ui.drawMap(wall, player);  
-                    
                 } break;
-                
                 case Screen::PAUSE:{
                     ClearBackground(BLACK);
-
                     ContinueButton.drawButtonText(45.0f, font, "Continue", "center", "center", BLACK);                    
                     SaveAndExitButton.drawButtonText(35.0f, font, "Save & Exit", "center", "center", BLACK);
-
-
                 } break;
-
             }
-           
         EndDrawing();
-
     }
-    
-
     CloseWindow();
 }
 
