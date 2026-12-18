@@ -1,0 +1,12 @@
+# ninja log v7
+88	840	8180203639916289	CMakeFiles/game.dir/src/button.cpp.obj	9ef065200d67a086
+75	2180	8180203639778197	CMakeFiles/game.dir/src/environment.cpp.obj	19e97e2af52bf65c
+54	2185	8180203639583349	CMakeFiles/game.dir/src/hold.cpp.obj	a027f2e08f2c1131
+67	2224	8180203639702996	CMakeFiles/game.dir/src/route.cpp.obj	e6ad6a04a9f2ed6e
+82	2276	8180203639859197	CMakeFiles/game.dir/src/ui.cpp.obj	aa9b31bf8381cbd5
+95	2376	8180203639985569	CMakeFiles/game.dir/src/rockformation.cpp.obj	b4ee1c6ff5d018fb
+62	3470	8180203639653261	CMakeFiles/game.dir/src/climbing.cpp.obj	5cb4654730fceae6
+49	3566	8180203639521386	CMakeFiles/game.dir/src/player.cpp.obj	13c6f072e0d2569e
+36	3691	8180203639417929	CMakeFiles/game.dir/src/cube.cpp.obj	b3ddc1720fe19353
+28	4076	8180203639323160	CMakeFiles/game.dir/src/main.cpp.obj	f9cd39b22f0477b
+4077	4451	8180203679794002	game.exe	e9fbec3d68e64512
